@@ -1,7 +1,7 @@
 pkgbase = orca-slicer-bin
 	pkgdesc = G-code generator for 3D printers
-	pkgver = 2.5.0
-	pkgrel = 3
+	pkgver = 2.5.3
+	pkgrel = 1
 	url = https://github.com/OrcaSlicer/OrcaSlicer
 	arch = x86_64
 	license = AGPL-3.0-only
@@ -21,7 +21,7 @@ pkgbase = orca-slicer-bin
 	options = !strip
 	options = !zipman
 	options = !debug
-	source = https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.0/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.0.AppImage
-	sha512sums = dd4db16a4ee1d21aa267cc524942a56e47a81a44c84746f15fc322b06966ca09333d4bf9d85ff5f44e15ccc67a011a54382bba019eb622f3e1812fd2717f7041
+	source = https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage
+	sha512sums = cac89c07085353d1c9e1212391365dc67ee97292afbdaf7bb276d91fe6f3babf4443172db89a6242448a69ec843b65f7dce212d168692a941076c5f61a1d5e7c
 
 pkgname = orca-slicer-bin
