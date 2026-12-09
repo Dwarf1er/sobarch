@@ -66,7 +66,7 @@ jobs:
       - name: Cache aur-scan
         if: steps.diff.outputs.changed == 'true'
         id: aur-scan-cache
-        uses: actions/cache@v4.2.0
+        uses: actions/cache@v6.1.0
         with:
           path: /usr/local/bin/aur-scan
           key: aur-scan-${{ hashFiles('.github/scripts/aur-scan.version') }}
