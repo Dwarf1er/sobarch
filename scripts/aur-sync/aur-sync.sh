@@ -259,7 +259,11 @@ for name in $(printf '%s\n' "${targets[@]}" | sort); do
         continue
     fi
 
-    pkgfiles=("$build_dir"/*.pkg.tar.*)
+    # makepkg.conf's default `debug` option adds a -debug split package.
+    pkgfiles=()
+    for f in "$build_dir"/*.pkg.tar.*; do
+        bsdtar -xOf "$f" .PKGINFO | grep -qx 'xdata = pkgtype=debug' || pkgfiles+=("$f")
+    done
 
     # The installer deploys this script unowned before sobarch-scripts
     # exists, so pacman must be allowed to overwrite that one file.
