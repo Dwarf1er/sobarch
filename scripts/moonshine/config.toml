@@ -1,0 +1,78 @@
+name = "Moonshine"
+address = "0.0.0.0"
+inhibit_sleep = true
+
+[webserver]
+port = 47989
+port_https = 47984
+enable_pairing = true
+certificate = "$HOME/.config/moonshine/cert.pem"
+private_key = "$HOME/.config/moonshine/key.pem"
+
+[stream]
+port = 48010
+timeout = 60
+
+[stream.video]
+port = 47998
+fec_percentage = 20
+encrypt = false
+log_frame_spikes = false
+max_packet_size = 0
+send_buffer_size = 0
+rate_control = "cbr"
+
+[stream.audio]
+port = 48000
+microphone = true
+
+[stream.control]
+port = 47999
+
+[stream.control.gamepad.home_button]
+hold_ms = 0
+rumble_duration_ms = 50
+rumble_intensity = 0.5
+suppress_home = false
+
+[[application]]
+title = "Steam"
+command = [
+    "/usr/bin/steam",
+    "-steamos3",
+    "steam://open/bigpicture",
+]
+launch_timeout_secs = 2
+steam_integration = true
+
+[[application_scanner]]
+type = "steam"
+library = "$HOME/.local/share/Steam"
+command = [
+    "/usr/bin/steam",
+    "-steamos3",
+    "-bigpicture",
+    "steam://rungameid/{game_id}",
+]
+launch_timeout_secs = 2
+
+[compositor]
+hdr = true
+pool_size = 3
+
+[compositor.keyboard]
+layout = ""
+variant = ""
+model = ""
+
+[ui]
+enabled = true
+port = 47990
+allowed_networks = [
+    "127.0.0.1/32",
+    "::1/128",
+]
+allowed_hosts = []
+streaming = true
+
+[sandbox]

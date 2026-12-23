@@ -34,7 +34,7 @@ delayed isn't actually avoidable if any of it happened during install.
 | **Gaming** | `gamescope`, `lutris`, `mangohud`, `prismlauncher`, `protontricks`, `steam`, `gale-bin` (AUR), `protonup-qt-bin` (AUR) |
 | **Creative** | `audacity`, `calf`, `deepfilternet-ladspa`, `easyeffects`, `gimp`, `inkscape`, `lsp-plugins`, `obs-studio`, `shotcut` |
 | **Maker / 3D Printing** | `blender`, `freecad`, `orca-slicer-bin` (AUR) |
-| **Remote Access** | `moonlight-qt`, `sunshine-bin` (AUR), `wireguard-tools` |
+| **Remote Access** | `moonlight-qt`, `wireguard-tools`, `moonshine-bin` (AUR), `sobarch-aq-clamp` (AUR) |
 | **Virtualization** | `quickemu-git` (AUR), `quickgui-bin` (AUR) |
 | **Office** | `homebank`, `libreoffice-fresh` |
 | **Browsers & Chat** | `signal-desktop`, `brave-origin-bin` (AUR), `vesktop-bin` (AUR) |
@@ -45,20 +45,24 @@ delayed isn't actually avoidable if any of it happened during install.
 
 Packages marked "(AUR)" are the ones built locally from the repository's
 vendored snapshots instead of installed from Arch's official
-repositories; that includes `sobarch-via-udev`, which is sobarch's own
-package (a udev rule so a VIA-compatible keyboard can be configured
-from its web app without root), not an AUR one. Installing
+repositories; that includes `sobarch-via-udev` and `sobarch-aq-clamp`,
+which are sobarch's own packages (a udev rule so a VIA-compatible
+keyboard can be configured from its web app without root, and the
+Moonshine workaround described in [Remote
+Access](../../desktop/remote-access/#the-hyprland-desktop-app)), not AUR
+ones. Installing
 `vesktop-bin` also brings in a small launch wrapper that checks Vesktop's
 Vencord files, as described in [AUR & Custom
 Packages](../../packages/aur-and-custom/).
 
 ## Remote Access
 
-The profile installs Sunshine (the streaming host), Moonlight (the
-client) and the WireGuard tools for reaching a machine from outside your
-home network. Nothing starts by itself. See [Remote
-Access](../../desktop/remote-access/) for setup, pairing, the virtual
-monitor and the VPN.
+The profile installs Moonshine (the streaming host) with
+`sobarch-aq-clamp`, which lets it stream a Hyprland desktop, Moonlight
+(the client) and the WireGuard tools for reaching a machine from outside
+your home network. Moonshine starts at boot, so the machine stays
+reachable after a restart. See [Remote
+Access](../../desktop/remote-access/) for setup, pairing and the VPN.
 
 ## Installing a profile package later
 

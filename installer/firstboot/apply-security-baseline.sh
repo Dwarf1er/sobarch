@@ -106,7 +106,7 @@ table inet filter {
         # mDNS
         udp dport 5353 accept
 
-        # Exceptions added by firewall-open.sh (Sunshine, WireGuard)
+        # Exceptions added by firewall-open.sh (Moonshine, WireGuard)
         include "/etc/nftables.d/*.nft"
 ${ssh_rule}
     }

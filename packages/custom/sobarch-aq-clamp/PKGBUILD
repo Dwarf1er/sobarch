@@ -1,0 +1,22 @@
+# Maintainer: Dwarf1er
+pkgname=sobarch-aq-clamp
+# pkgver tracks the date aq-clamp.c last changed.
+pkgver=20261223
+pkgrel=1
+pkgdesc="LD_PRELOAD shim that lets Hyprland run nested inside Moonshine's compositor (aquamarine#398 workaround)"
+arch=('x86_64')
+url="https://github.com/Dwarf1er/sobarch"
+license=('MIT')
+depends=('wayland')
+options=('!debug')
+source=()
+sha256sums=()
+
+build() {
+    cc $CFLAGS $LDFLAGS -shared -fPIC -Wall -o "$srcdir/aq-clamp.so" "$startdir/aq-clamp.c" \
+        $(pkg-config --cflags --libs wayland-client)
+}
+
+package() {
+    install -Dm755 "$srcdir/aq-clamp.so" "$pkgdir/usr/lib/sobarch/aq-clamp.so"
+}

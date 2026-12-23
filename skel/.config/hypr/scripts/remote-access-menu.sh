@@ -1,114 +1,48 @@
 #!/bin/bash
-# Start or stop the Sunshine streaming host, choose whether it gets its own
-# 1080p virtual monitor while it runs, or open its web UI.
+# Start or stop the Moonshine streaming host, or open its control panel.
+# Moonshine starts at boot (moonshine-enable.sh); Stop lasts until the next
+# boot. No password: sobarch-scripts ships a polkit rule for the user's own
+# moonshine@ unit, and a drop-in that writes its config before each start.
 
 source "$HOME/.config/hypr/scripts/menu-lib.sh"
 
 MENU_TITLE="sobarch: remote access"
 MENU_ICON="plug.svg"
 
-UNIT="app-dev.lizardbyte.app.Sunshine.service"
-VIRTUAL="sunshine-virtual"
-CONF="$HOME/.config/sunshine/sunshine.conf"
-# Present when Sunshine should stream a virtual monitor of its own.
-FLAG="$HOME/.config/sobarch/remote-virtual-monitor"
+UNIT="moonshine@$USER.service"
 
-running() { systemctl --user is-active --quiet "$UNIT"; }
-
-virtual_present() { hyprctl monitors all | grep -q "^Monitor $VIRTUAL "; }
-
-# Sunshine reads output_name once at startup; a name that doesn't exist
-# makes it fall back to a physical monitor, so only keep it while the
-# virtual output does.
-sync_output_name() {
-    mkdir -p "${CONF%/*}"
-    touch "$CONF"
-    sed -i '/^output_name[[:space:]]*=/d' "$CONF"
-    if virtual_present; then
-        echo "output_name = $VIRTUAL" >>"$CONF"
-    fi
-}
+running() { systemctl is-active --quiet "$UNIT"; }
 
 # reset-failed so quick repeated toggles don't trip systemd's start limit.
-restart_if_running() {
-    ! running || {
-        systemctl --user reset-failed "$UNIT" 2>/dev/null
-        systemctl --user restart "$UNIT"
-    }
+start_moonshine() {
+    systemctl reset-failed "$UNIT" 2>/dev/null
+    systemctl start "$UNIT"
 }
 
-# Parked far right of the real monitors so the cursor can't reach it.
-create_virtual() {
-    hyprctl output create headless "$VIRTUAL" &&
-        hyprctl eval "hl.monitor({ output = \"$VIRTUAL\", mode = \"1920x1080@60\", position = \"10000x0\", scale = 1 })"
-}
-
-remove_virtual() { hyprctl output remove "$VIRTUAL"; }
-
-# Makes the virtual output match the setting; the output only exists
-# while Sunshine runs.
-apply_virtual() {
-    if [ -e "$FLAG" ] && running; then
-        virtual_present || create_virtual
-    else
-        ! virtual_present || remove_virtual
-    fi
-    sync_output_name
-}
-
-toggle_virtual() {
-    if [ -e "$FLAG" ]; then
-        rm -f "$FLAG"
-    else
-        mkdir -p "${FLAG%/*}"
-        touch "$FLAG"
-    fi
-    menu_run apply_virtual
-    menu_run restart_if_running
-}
-
-start_sunshine() {
-    if [ -e "$FLAG" ]; then
-        virtual_present || create_virtual || return
-    fi
-    sync_output_name
-    systemctl --user reset-failed "$UNIT" 2>/dev/null
-    systemctl --user start "$UNIT"
-}
-
-stop_sunshine() {
-    systemctl --user stop "$UNIT"
-    apply_virtual
-}
+stop_moonshine() { systemctl stop "$UNIT"; }
 
 selected=""
 while :; do
     menu_reset
     if running; then
-        menu_add toggle "Stop Sunshine" x.svg
-        mesg="Sunshine running"
+        menu_add toggle "Stop Moonshine" x.svg "until the next boot"
+        mesg="Moonshine running"
     else
-        menu_add toggle "Start Sunshine" plug.svg
-        mesg="Sunshine stopped"
+        menu_add toggle "Start Moonshine" plug.svg
+        mesg="Moonshine stopped"
     fi
-    if [ -e "$FLAG" ]; then
-        menu_add virtual "Virtual Monitor" devices.svg "on · own 1920x1080 screen"
-    else
-        menu_add virtual "Virtual Monitor" devices.svg "off · stream a real monitor"
-    fi
-    menu_add webui "Open Web UI" world.svg "first run: create the admin account"
+    menu_add panel "Open Control Panel" world.svg "pair devices, apps, logs"
 
     menu_show remote "$mesg" "$selected" || break
     selected="$MENU_ID"
     case "$MENU_ID" in
         toggle)
             if running; then
-                menu_run stop_sunshine
+                menu_progress "Stopping Moonshine..." "Moonshine stopped." stop_moonshine
             else
-                menu_run start_sunshine
+                menu_progress "Starting Moonshine..." "Moonshine running." start_moonshine
             fi
             ;;
-        virtual) toggle_virtual ;;
-        webui) xdg-open "https://localhost:47990" & menu_done ;;
+        panel) xdg-open "https://localhost:47990" & menu_done ;;
     esac
 done

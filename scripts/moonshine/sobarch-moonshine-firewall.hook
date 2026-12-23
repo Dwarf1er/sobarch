@@ -1,0 +1,12 @@
+# Opens Moonshine's streaming ports while moonshine-bin is installed.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Package
+Target = moonshine-bin
+
+[Action]
+Description = sobarch: updating the Moonshine firewall exception...
+When = PostTransaction
+Exec = /usr/local/lib/sobarch/firewall-open.sh sync moonshine moonshine-bin

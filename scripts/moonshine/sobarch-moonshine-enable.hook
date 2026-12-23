@@ -1,0 +1,11 @@
+# Starts Moonshine at boot when moonshine-bin is first installed. Install
+# only, so a later `systemctl disable` survives upgrades.
+[Trigger]
+Operation = Install
+Type = Package
+Target = moonshine-bin
+
+[Action]
+Description = sobarch: starting Moonshine now and at boot...
+When = PostTransaction
+Exec = /usr/local/lib/sobarch/moonshine-enable.sh

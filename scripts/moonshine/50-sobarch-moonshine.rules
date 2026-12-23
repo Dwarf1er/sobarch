@@ -1,0 +1,11 @@
+// Lets a user start and stop their own moonshine@<user> unit (the Remote
+// Access menu) without a password. No active-session check: sessions from
+// ly may not resolve as active to polkit (see 46-sobarch-power.rules), and
+// the unit only runs Moonshine as that same user.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+        action.lookup("unit") == "moonshine@" + subject.user + ".service" &&
+        ["start", "stop", "restart", "reset-failed"].indexOf(action.lookup("verb")) >= 0) {
+        return polkit.Result.YES;
+    }
+});

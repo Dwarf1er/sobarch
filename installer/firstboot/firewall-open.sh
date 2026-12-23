@@ -12,9 +12,9 @@ DIR="${NFT_DROPIN_DIR:-/etc/nftables.d}"
 
 rules_for() {
     case "$1" in
-        sunshine)
+        moonshine)
             echo 'tcp dport { 47984, 47989, 48010 } accept'
-            echo 'udp dport { 47998, 47999, 48000, 48010 } accept'
+            echo 'udp dport { 47998, 47999, 48000, 48001 } accept'
             ;;
         wireguard) echo 'udp dport 51820 accept' ;;
         *) echo "firewall-open: unknown exception '$1'" >&2; return 1 ;;
@@ -48,6 +48,13 @@ case "${1:-}" in
     open) open_rules "$2" ;;
     close) close_rules "$2" ;;
     sync)
+        # Drops exceptions sobarch no longer defines, such as Sunshine's.
+        for file in "$DIR"/*.nft; do
+            [ -e "$file" ] || continue
+            old="${file##*/}"
+            old="${old%.nft}"
+            rules_for "$old" >/dev/null 2>&1 || close_rules "$old"
+        done
         if pacman -Q "$3" >/dev/null 2>&1; then
             open_rules "$2"
         else

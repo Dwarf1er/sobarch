@@ -53,7 +53,7 @@ vpn_state() {
     ((n > 0)) && echo "$n on" || echo "off"
 }
 
-remote_access_state() { systemctl --user is-active --quiet app-dev.lizardbyte.app.Sunshine.service && echo "on" || echo "off"; }
+remote_access_state() { systemctl is-active --quiet "moonshine@$USER.service" && echo "on" || echo "off"; }
 
 recording_state() { pgrep -x wf-recorder >/dev/null && echo "recording"; }
 
@@ -66,7 +66,7 @@ while :; do
     menu_add bluetooth "Bluetooth" bluetooth.svg "$(bluetooth_state)"
     command -v tlpctl >/dev/null && menu_add power-profile "Power Profile" battery-2.svg "$(tlpctl get 2>/dev/null)"
     command -v wg >/dev/null && menu_add vpn "VPN" world.svg "$(vpn_state)"
-    command -v sunshine >/dev/null && menu_add remote-access "Remote Access" plug.svg "$(remote_access_state)"
+    command -v moonshine >/dev/null && menu_add remote-access "Remote Access" plug.svg "$(remote_access_state)"
     menu_add displays "Displays" devices.svg "$(displays_state)"
     command -v wf-recorder >/dev/null && menu_add recording "Screen Recording" movie.svg "$(recording_state)"
     menu_add firmware "Firmware" cpu.svg "$(firmware_state)"

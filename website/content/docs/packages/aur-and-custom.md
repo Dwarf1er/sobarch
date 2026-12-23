@@ -39,7 +39,7 @@ on the AUR forever.
 | `gale-bin` | Lightweight Thunderstore mod client | [Gaming profile](../../installer/software-profiles/) |
 | `protonup-qt-bin` | Installs Proton-GE for Steam and Wine-GE for Lutris | Gaming profile |
 | `orca-slicer-bin` | G-code slicer for 3D printers | Maker / 3D Printing profile |
-| `sunshine-bin` | Self-hosted game stream host for Moonlight, also used for remote desktop | Remote Access profile |
+| `moonshine-bin` | Streaming host for Moonlight that runs each stream in its own session, used for remote desktop and games | Remote Access profile |
 | `quickemu-git` | Quickly create and run Windows, macOS and Linux VMs | Virtualization profile |
 | `quickgui-bin` | Flutter frontend for `quickemu` | Virtualization profile |
 | `brave-origin-bin` | Brave's minimalist browser build | Browsers & Chat profile |
@@ -61,6 +61,7 @@ packages are installed after first boot, as described in
 | `sobarch-scripts` | The `sobarch` command, the update flow, the package sync script and its pacman hook, the first-boot scripts, the NetworkManager dispatcher script, the daily update-check timer, and the snapshot restore and rescue refresh helpers, and the scripts that re-apply the boot menu, login screen and boot splash theming. Scripts live in `/usr/local/lib/sobarch/`; the `sobarch` command is `/usr/local/bin/sobarch`. |
 | `sobarch-limine-snapshots` | The `sobarch-limine-snapshotd` service (and the sync script it runs), which keeps one Limine boot entry per Snapper snapshot, so any snapshot can be booted straight from the boot menu. See [Snapshots](../../installer/snapshots/). |
 | `sobarch-via-udev` | A udev rule granting `hidraw` access so keyboards can be configured from the VIA web app (usevia.app) without root. Opt-in through the System Tuning profile. |
+| `sobarch-aq-clamp` | A small library, built from source, that lets Hyprland run inside Moonshine's compositor for the Hyprland Desktop stream (a workaround for an aquamarine bug). Opt-in through the Remote Access profile. See [Remote Access](../../desktop/remote-access/#the-hyprland-desktop-app). |
 | `tinty-bin` | Base16/Base24 colour scheme manager behind [theming](../../desktop/theming/); repackages upstream's prebuilt release binary, since the AUR only has the slow-to-compile `tinty-git`. Built on every install. |
 | `vesktop-integrity-launch` | A launch wrapper for Vesktop that checks the Vencord files against a local baseline and runs Vesktop's own repair when they don't match. |
 

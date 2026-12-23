@@ -4,7 +4,7 @@ pkgname=sobarch-scripts
 # The firstboot *.service units are not packaged: they need __USERNAME__
 # substituted per install, so install_runner.py deploys them.
 pkgver=20261223
-pkgrel=1
+pkgrel=2
 pkgdesc="Sobarch first-boot reconciliation scripts and the local AUR/custom package sync mechanism"
 arch=('any')
 url="https://github.com/Dwarf1er/sobarch"
@@ -48,7 +48,13 @@ package() {
     install -Dm644 "$startdir/../../../scripts/aur-sync/sobarch-aur-sync.hook" "$pkgdir/etc/pacman.d/hooks/sobarch-aur-sync.hook"
 
     install -Dm644 "$startdir/../../../scripts/docker-setup/sobarch-docker-setup.hook" "$pkgdir/etc/pacman.d/hooks/sobarch-docker-setup.hook"
-    install -Dm644 "$startdir/../../../scripts/sunshine-firewall/sobarch-sunshine-firewall.hook" "$pkgdir/etc/pacman.d/hooks/sobarch-sunshine-firewall.hook"
+    install -Dm644 "$startdir/../../../scripts/moonshine/sobarch-moonshine-firewall.hook" "$pkgdir/etc/pacman.d/hooks/sobarch-moonshine-firewall.hook"
+    install -Dm644 "$startdir/../../../scripts/moonshine/50-sobarch-moonshine.rules" "$pkgdir/usr/share/polkit-1/rules.d/50-sobarch-moonshine.rules"
+    install -Dm644 "$startdir/../../../scripts/moonshine/sobarch-moonshine-enable.hook" "$pkgdir/etc/pacman.d/hooks/sobarch-moonshine-enable.hook"
+    install -Dm755 "$startdir/../../../scripts/moonshine/moonshine-enable.sh" "$pkgdir/usr/local/lib/sobarch/moonshine-enable.sh"
+    install -Dm755 "$startdir/../../../scripts/moonshine/moonshine-config.sh" "$pkgdir/usr/local/lib/sobarch/moonshine-config.sh"
+    install -Dm644 "$startdir/../../../scripts/moonshine/config.toml" "$pkgdir/usr/share/sobarch/moonshine/config.toml"
+    install -Dm644 "$startdir/../../../scripts/moonshine/sobarch-moonshine.conf" "$pkgdir/usr/lib/systemd/system/moonshine@.service.d/sobarch-moonshine.conf"
 
     # Also run at install time; packaged so update-system.sh can re-run
     # them when branding assets change.
